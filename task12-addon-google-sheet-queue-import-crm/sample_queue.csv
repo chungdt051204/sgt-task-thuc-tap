@@ -1,0 +1,6 @@
+status,deal_name,phone,email,event,retry_count,last_error,odoo_lead_id,processed_at
+NEW,Trien khai ERP cho Cong ty Minh Anh,0901111222,minhanh@example.vn,Expo 2026,0,,,
+NEW,Nang cap CRM & HubSpot - Sai Gon Trade,0902222333,sales@sgt.vn,B2B Summit,0,,,
+NEW,Trien khai ERP cho Cong ty Minh Anh,0901111222,minhanh@example.vn,Expo 2026,0,,,
+NEW,,0903333444,missingname@example.vn,Expo 2026,0,,,
+NEW,Goi tich hop ZaloPay & Webhook,0904444555,invalid-email,Fintech Day,0,,,
