@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sequence cho mã log đồng bộ Google Sheet -->
+        <record id="seq_google_sheet_deal_log" model="ir.sequence">
+            <field name="name">Google Sheet Deal Sync Log</field>
+            <field name="code">google.sheet.deal.log</field>
+            <field name="prefix">GSL/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Scheduled Action tự động retry các dòng đồng bộ Google Sheet bị lỗi -->
+        <record id="ir_cron_retry_google_sheet_deal_sync" model="ir.cron">
+            <field name="name">Google Sheet Deal Sync: Retry Failed Queue</field>
+            <field name="model_id" ref="model_google_sheet_deal_log"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_retry_failed_syncs(batch_limit=50)</field>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

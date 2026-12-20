@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List view -->
+    <record id="view_google_sheet_deal_log_list" model="ir.ui.view">
+        <field name="name">google.sheet.deal.log.list</field>
+        <field name="model">google.sheet.deal.log</field>
+        <field name="arch" type="xml">
+            <list string="Google Sheet Deal Sync Logs" create="0" delete="1">
+                <field name="name"/>
+                <field name="deal_id_snapshot"/>
+                <field name="deal_name"/>
+                <field name="lead_id"/>
+                <field name="retry_count"/>
+                <field name="max_retries"/>
+                <field name="last_attempt_at"/>
+                <field name="synced_at"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'synced'"
+                       decoration-danger="state == 'failed'"
+                       decoration-warning="state == 'pending'"/>
+                <button name="action_retry_sync" string="Retry" type="object"
+                        class="btn-link" invisible="state == 'synced'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_google_sheet_deal_log_form" model="ir.ui.view">
+        <field name="name">google.sheet.deal.log.form</field>
+        <field name="model">google.sheet.deal.log</field>
+        <field name="arch" type="xml">
+            <form string="Google Sheet Deal Sync Log" create="0">
+                <header>
+                    <button name="action_retry_sync" string="Retry Sync" type="object"
+                            class="oe_highlight" invisible="state == 'synced'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,failed,synced"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Deal Reference">
+                            <field name="deal_id_snapshot"/>
+                            <field name="deal_name"/>
+                            <field name="lead_id"/>
+                        </group>
+                        <group string="Retry &amp; Sync Info">
+                            <field name="retry_count"/>
+                            <field name="max_retries"/>
+                            <field name="last_attempt_at"/>
+                            <field name="synced_at"/>
+                        </group>
+                    </group>
+                    <group string="Last Error">
+                        <field name="last_error" nolabel="1" placeholder="No error"/>
+                    </group>
+                    <group string="Row Payload (JSON)">
+                        <field name="payload_json" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search view -->
+    <record id="view_google_sheet_deal_log_search" model="ir.ui.view">
+        <field name="name">google.sheet.deal.log.search</field>
+        <field name="model">google.sheet.deal.log</field>
+        <field name="arch" type="xml">
+            <search string="Search Sync Logs">
+                <field name="name"/>
+                <field name="deal_name"/>
+                <field name="deal_id_snapshot"/>
+                <field name="lead_id"/>
+                <filter string="Pending" name="filter_pending" domain="[('state', '=', 'pending')]"/>
+                <filter string="Failed" name="filter_failed" domain="[('state', '=', 'failed')]"/>
+                <filter string="Synced" name="filter_synced" domain="[('state', '=', 'synced')]"/>
+                <group>
+                    <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Window action -->
+    <record id="action_google_sheet_deal_log" model="ir.actions.act_window">
+        <field name="name">Sheet Deal Sync Logs</field>
+        <field name="res_model">google.sheet.deal.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_google_sheet_deal_log_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No Google Sheet deal sync logs yet.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu item dưới CRM -->
+    <menuitem id="menu_google_sheet_deal_log_root"
+              name="Sheet Sync Logs"
+              parent="crm.crm_menu_config"
+              action="action_google_sheet_deal_log"
+              sequence="95"/>
+</odoo>
