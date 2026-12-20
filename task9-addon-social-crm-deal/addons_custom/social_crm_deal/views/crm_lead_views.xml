@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_social_crm_deal" model="ir.ui.view">
+        <field name="name">crm.lead.view.form.social.crm.deal</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Social Info" name="social_info">
+                    <group>
+                        <group string="Platform &amp; Profile">
+                            <field name="x_social_platform"/>
+                            <field name="x_social_profile_name"/>
+                            <field name="x_social_profile_url" widget="url"/>
+                        </group>
+                        <group string="Source &amp; Post">
+                            <field name="x_social_page_url" widget="url"/>
+                            <field name="x_social_post_url" widget="url"/>
+                        </group>
+                    </group>
+                    <group string="Post / Message Content">
+                        <field name="x_social_post_text" nolabel="1" placeholder="Enter Facebook/TikTok post, comment, or message content..."/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_list_social_crm_deal" model="ir.ui.view">
+        <field name="name">crm.lead.view.list.social.crm.deal</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="x_social_platform" optional="show"/>
+                <field name="x_social_profile_name" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
