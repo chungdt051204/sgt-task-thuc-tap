@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_create_deal_wizard_form" model="ir.ui.view">
+        <field name="name">crm.create.deal.wizard.form</field>
+        <field name="model">crm.create.deal.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Deals from Contacts">
+                <group>
+                    <group>
+                        <field name="deal_name" placeholder="e.g. Q1 Partnership Deal"/>
+                        <field name="amount"/>
+                        <field name="event" placeholder="e.g. Tech Summit 2026"/>
+                        <field name="event_location" placeholder="e.g. Ho Chi Minh City"/>
+                    </group>
+                    <group>
+                        <field name="partner_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <group string="Notes">
+                    <field name="notes" nolabel="1" placeholder="Additional notes for created deals..."/>
+                </group>
+                <footer>
+                    <button name="action_create_deals"
+                            string="Create Deals"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_crm_create_deal_wizard" model="ir.actions.act_window">
+        <field name="name">Create Deals</field>
+        <field name="res_model">crm.create.deal.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

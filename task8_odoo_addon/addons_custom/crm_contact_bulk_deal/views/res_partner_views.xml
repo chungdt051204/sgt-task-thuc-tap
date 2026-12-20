@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_res_partner_bulk_create_deal" model="ir.actions.act_window">
+        <field name="name">Create CRM Deals</field>
+        <field name="res_model">crm.create.deal.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_type">action</field>
+    </record>
+</odoo>
