@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_inherit_sync_custom_fields" model="ir.ui.view">
+        <field name="name">crm.lead.view.form.inherit.sync.custom.fields</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='phone']" position="after">
+                <field name="x_customer_code"/>
+                <field name="x_lead_source_note"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
