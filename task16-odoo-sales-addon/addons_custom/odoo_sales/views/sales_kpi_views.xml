@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_kpi_list" model="ir.ui.view">
+        <field name="name">sales.kpi.list</field>
+        <field name="model">sales.kpi</field>
+        <field name="arch" type="xml">
+            <list decoration-success="status == 'achieved'"
+                  decoration-warning="status == 'at_risk'"
+                  decoration-danger="status == 'missed'">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="month"/>
+                <field name="rank"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="team_id"/>
+                <field name="target_revenue" sum="Tổng"/>
+                <field name="actual_revenue" sum="Tổng"/>
+                <field name="revenue_rate" widget="percentage"/>
+                <field name="target_deals" sum="Tổng"/>
+                <field name="won_deals" sum="Tổng"/>
+                <field name="conversion_rate" widget="percentage"/>
+                <field name="forecast_revenue"/>
+                <field name="status" widget="badge"
+                       decoration-success="status == 'achieved'"
+                       decoration-info="status == 'on_track'"
+                       decoration-warning="status == 'at_risk'"
+                       decoration-danger="status == 'missed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_kpi_form" model="ir.ui.view">
+        <field name="name">sales.kpi.form</field>
+        <field name="model">sales.kpi</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_refresh" type="object" string="Cập nhật số liệu"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Chưa đạt" bg_color="text-bg-danger"
+                            invisible="status not in ('at_risk', 'missed')"/>
+                    <field name="currency_id" invisible="1"/>
+                    <group>
+                        <group string="Kế hoạch">
+                            <field name="user_id"/>
+                            <field name="team_id"/>
+                            <field name="month"/>
+                            <field name="target_revenue"/>
+                            <field name="target_deals"/>
+                        </group>
+                        <group string="Thực tế">
+                            <field name="actual_revenue"/>
+                            <field name="revenue_rate" widget="percentage"/>
+                            <field name="won_deals"/>
+                            <field name="lost_deals"/>
+                            <field name="conversion_rate" widget="percentage"/>
+                            <field name="forecast_revenue"/>
+                            <field name="status"/>
+                            <field name="rank"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_kpi_pivot" model="ir.ui.view">
+        <field name="name">sales.kpi.pivot</field>
+        <field name="model">sales.kpi</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="user_id" type="row"/>
+                <field name="month" interval="month" type="col"/>
+                <field name="target_revenue" type="measure"/>
+                <field name="actual_revenue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_kpi_graph" model="ir.ui.view">
+        <field name="name">sales.kpi.graph</field>
+        <field name="model">sales.kpi</field>
+        <field name="arch" type="xml">
+            <graph type="bar" stacked="0">
+                <field name="month" interval="month"/>
+                <field name="user_id"/>
+                <field name="actual_revenue" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_kpi_search" model="ir.ui.view">
+        <field name="name">sales.kpi.search</field>
+        <field name="model">sales.kpi</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/>
+                <field name="team_id"/>
+                <filter name="warning" string="Chưa đạt KPI"
+                        domain="[('status', 'in', ['at_risk', 'missed'])]"/>
+                <filter name="month" string="Tháng" date="month"/>
+                <group>
+                    <filter name="by_user" string="Nhân viên" context="{'group_by': 'user_id'}"/>
+                    <filter name="by_team" string="Phòng kinh doanh" context="{'group_by': 'team_id'}"/>
+                    <filter name="by_month" string="Theo tháng" context="{'group_by': 'month:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sales_kpi" model="ir.actions.act_window">
+        <field name="name">KPI Sales</field>
+        <field name="res_model">sales.kpi</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+    <record id="action_kpi_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard KPI</field>
+        <field name="res_model">sales.kpi</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+    </record>
+    <record id="action_kpi_demo" model="ir.actions.server">
+        <field name="name">Tạo KPI từ dữ liệu</field>
+        <field name="model_id" ref="model_sales_kpi"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_generate_kpi()</field>
+    </record>
+
+    <menuitem id="menu_kpi_root" name="KPI Sales" groups="base.group_user"/>
+    <menuitem id="menu_kpi_dashboard" name="Dashboard" parent="menu_kpi_root"
+              action="action_kpi_dashboard" sequence="1"/>
+    <menuitem id="menu_kpi_list" name="KPI theo tháng" parent="menu_kpi_root"
+              action="action_sales_kpi" sequence="2"/>
+    <menuitem id="menu_kpi_demo" name="Tạo KPI từ dữ liệu" parent="menu_kpi_root"
+              action="action_kpi_demo" groups="group_kpi_manager" sequence="9"/>
+</odoo>

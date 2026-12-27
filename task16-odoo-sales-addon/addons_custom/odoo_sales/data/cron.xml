@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cron_kpi_refresh" model="ir.cron">
+        <field name="name">Sales KPI: cập nhật số liệu</field>
+        <field name="model_id" ref="model_sales_kpi"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_refresh()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>
