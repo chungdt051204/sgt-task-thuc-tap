@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View -->
+    <record id="view_mm_lead_list" model="ir.ui.view">
+        <field name="name">mm.lead.list</field>
+        <field name="model">mm.lead</field>
+        <field name="arch" type="xml">
+            <list string="Matchmaking Leads">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="partner_id_2"/>
+                <field name="email_1" optional="show"/>
+                <field name="phone_1" optional="show"/>
+                <field name="email_2" optional="show"/>
+                <field name="phone_2" optional="show"/>
+                <field name="stage_id" widget="badge"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_mm_lead_form" model="ir.ui.view">
+        <field name="name">mm.lead.form</field>
+        <field name="model">mm.lead</field>
+        <field name="arch" type="xml">
+            <form string="Matchmaking Lead">
+                <header>
+                    <field name="stage_id" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Contact A">
+                            <field name="partner_id"/>
+                            <field name="email_1"/>
+                            <field name="phone_1"/>
+                        </group>
+                        <group string="Contact B">
+                            <field name="partner_id_2"/>
+                            <field name="email_2"/>
+                            <field name="phone_2"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="user_id" widget="many2one_avatar_user"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_mm_lead_kanban" model="ir.ui.view">
+        <field name="name">mm.lead.kanban</field>
+        <field name="model">mm.lead</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" records_draggable="1" sample="1">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="partner_id_2"/>
+                <field name="stage_id"/>
+                <field name="user_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="fw-bold mb-1">
+                            <field name="name"/>
+                        </div>
+                        <div class="text-muted small mb-2">
+                            <field name="partner_id"/> ↔ <field name="partner_id_2"/>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <field name="stage_id" widget="badge"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_mm_lead_search" model="ir.ui.view">
+        <field name="name">mm.lead.search</field>
+        <field name="model">mm.lead</field>
+        <field name="arch" type="xml">
+            <search string="Search Matchmaking">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="partner_id_2"/>
+                <field name="user_id"/>
+                <filter string="My Leads" name="my_leads" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter string="Stage" name="group_by_stage" context="{'group_by': 'stage_id'}"/>
+                    <filter string="Owner" name="group_by_user" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="action_mm_lead" model="ir.actions.act_window">
+        <field name="name">Match Making</field>
+        <field name="res_model">mm.lead</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_mm_lead_search"/>
+        <field name="context">{'search_default_group_by_stage': 1}</field>
+    </record>
+
+    <!-- Top Menu & Submenu -->
+    <menuitem id="menu_mm_root" name="Match Making" action="action_mm_lead" sequence="55"/>
+    <menuitem id="menu_mm_leads" name="Leads" parent="menu_mm_root" action="action_mm_lead" sequence="10"/>
+</odoo>
